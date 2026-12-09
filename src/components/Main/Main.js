@@ -41,7 +41,7 @@ const Main = () => {
 
       <hr />
 
-      <h1>Disney Character Card</h1>
+      <h1>Disney Character Cards</h1>
 
       <Input placeholder="Enter Character Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
       <Button type="primary" onClick={fetchDataByName}>
@@ -49,7 +49,6 @@ const Main = () => {
       </Button>
 
       <section>
-        {' '}
         {data.map((datum) => (
           <CharacterCard key={datum.id} data={datum} />
         ))}
