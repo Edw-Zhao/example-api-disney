@@ -43,7 +43,7 @@ const Main = () => {
 
       <h1>Disney Character Cards</h1>
 
-      <Input placeholder="Enter Character Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
+      <Input placeholder="Enter Character Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} onPressEnter={fetchDataByName} />
       <Button type="primary" onClick={fetchDataByName}>
         Get Character Data
       </Button>
