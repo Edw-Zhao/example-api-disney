@@ -19,10 +19,7 @@ const Main = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(`${url}/${id}`);
-        response.json().then((jsonData) => {
-          console.log(jsonData);
-          setData(jsonData.data);
-        });
+        response.json().then((jsonData) => setData(jsonData.data));
       } catch (error) {
         console.error('Error fetching data:', error);
       }
