@@ -1,0 +1,24 @@
+div.Main {
+  align-items: center;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+section {
+  align-items: center;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.CardContainer {
+  padding-top: 24px;
+}
+
+hr {
+  height: 1px;
+  width: 100%;
+}
