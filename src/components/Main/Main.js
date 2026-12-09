@@ -2,23 +2,26 @@ import styles from './Main.module.css';
 import { PlusCircleFilled } from '@ant-design/icons';
 import { Button, Tooltip, Input, BorderBeam, Card } from 'antd';
 import { useState, useEffect } from 'react';
+import CharacterCard from '../CharacterCard/CharacterCard';
 
 const url = 'https://api.disneyapi.dev/character';
 
 const Main = () => {
   const [count, setCount] = useState(0);
 
-  const [id, setId] = useState('');
-  const [data, setData] = useState(null);
+  const [queryName, setQueryName] = useState('');
+  const [data, setData] = useState([]);
 
-  const fetchDataById = async () => {
-    if (!id) {
+  const fetchDataByName = async () => {
+    if (!queryName) {
       return;
     }
 
+    const queryParam = queryName.replaceAll(' ', '%20');
+
     const fetchData = async () => {
       try {
-        const response = await fetch(`${url}/${id}`);
+        const response = await fetch(`${url}?name=${queryParam}`);
         response.json().then((jsonData) => setData(jsonData.data));
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -40,27 +43,17 @@ const Main = () => {
 
       <h1>Disney Character Card</h1>
 
-      <Input placeholder="Enter Id" value={id} onChange={(e) => setId(e.target.value)} />
-      <Button type="primary" onClick={fetchDataById}>
+      <Input placeholder="Enter Character Name" value={queryName} onChange={(e) => setQueryName(e.target.value)} />
+      <Button type="primary" onClick={fetchDataByName}>
         Get Character Data
       </Button>
 
-      {data && (
-        <div className={styles.CardContainer}>
-          <BorderBeam lineWidth={2}>
-            <Card title={data.name}>
-              <section>
-                <img src={data.imageUrl} alt={data.name} />
-                <ul>
-                  {data.films.map((film) => (
-                    <li key={film.id}>{film}</li>
-                  ))}
-                </ul>
-              </section>
-            </Card>
-          </BorderBeam>
-        </div>
-      )}
+      <section>
+        {' '}
+        {data.map((datum) => (
+          <CharacterCard key={datum.id} data={datum} />
+        ))}
+      </section>
     </div>
   );
 };

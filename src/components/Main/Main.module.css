@@ -7,18 +7,13 @@ div.Main {
   justify-content: center;
 }
 
-section {
-  align-items: center;
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-}
-
-.CardContainer {
-  padding-top: 24px;
-}
-
 hr {
   height: 1px;
   width: 100%;
+}
+
+section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
